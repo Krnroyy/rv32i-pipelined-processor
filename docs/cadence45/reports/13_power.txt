@@ -1,0 +1,11 @@
+CADENCE INNOVUS - FINAL RV32I POWER
+============================================
+Units: mW
+Vectorless power estimation
+
+Total Internal Power:        0.73502248 	   64.4577%
+Total Switching Power:       0.40439731 	   35.4636%
+Total Leakage Power:         0.00089722 	    0.0787%
+Total Power:                 1.14031702
+Clock Period: 0.010000 usec 
+Clock Toggle Rate:   200.0000 Mhz 

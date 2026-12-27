@@ -1,0 +1,7 @@
+CADENCE XCELIUM - RV32I GATE LEVEL SIMULATION
+============================================
+
+TOOL:	xrun(64)	20.09-s012: Started on Dec 27, 2026 at 19:32:15 IST
+PASS: basic RV32I smoke test; 37 instructions retired; illegal stop checked
+Simulation complete via $finish(1) at time 466 NS + 0
+TOOL:	xrun(64)	20.09-s012: Exiting on Dec 27, 2026 at 19:32:24 IST  (total: 00:00:09)

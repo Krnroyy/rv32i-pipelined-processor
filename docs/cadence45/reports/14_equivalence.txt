@@ -1,0 +1,9 @@
+CADENCE CONFORMAL - RV32I FORMAL EQUIVALENCE
+============================================
+
+Equivalent           309    1626      1935    
+Primary inputs                                66                 66
+Primary outputs                              309                309
+State key points                            1664               1626
+2. Incomplete verification:                                                 0
+6. Compare Results:                                                        PASS
