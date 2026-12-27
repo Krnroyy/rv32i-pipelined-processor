@@ -105,6 +105,10 @@ The following are excerpts from the user-run Cadence reports, not new tool runs 
 
 The final functional simulation ran without SDF timing annotation; it does not establish timing simulation coverage. The earlier RTL hazard test uses internal RTL signals and was not claimed to pass against the mapped netlist.
 
+## Stage-by-stage implementation scripts
+
+See the [Cadence 45 nm reference flow](flow/README.md) for the organized synthesis, import, floorplan, pins, power, placement, CTS, routing, ECO and verification scripts. They are adapted from the actual lab commands; the refactored flow has not been independently rerun in licensed tools.
+
 ## Reproduction and limitations
 
 The public documentation captures the implemented stages, baseline constraints and selected results. It is not a fully automated production flow. Running it requires locally licensed Cadence tools and authorized, matching Liberty/LEF/GDS/CDL/RC and verification decks. Those libraries, GDS containing merged cell data, generated netlists, SPEF, checkpoints, and raw tool logs remain on the lab server.

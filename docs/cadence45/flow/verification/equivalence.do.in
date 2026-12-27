@@ -1,0 +1,36 @@
+set log file @LEC_LOG@ -replace
+
+set dofile abort exit
+
+read library @LIB44@/timing/slow_vdd1v2_basicCells.lib -liberty -both
+
+read design @REPO_ROOT@/rtl/rv32i_core.sv -systemverilog -golden
+
+read design @FINAL_NETLIST@ -verilog -revised
+
+set root module rv32i_core -golden
+set root module rv32i_core -revised
+
+set flatten model -seq_constant
+set flatten model -seq_constant_x_to none
+set flatten model -seq_merge
+set flatten model -all_seq_merge
+set flatten model -hier_seq_merge
+
+report design data
+report black box
+
+set system mode lec
+
+report unmapped points -summary
+
+add compared points -all
+
+compare
+
+report statistics
+report unmapped points -summary
+report black box
+report verification -verbose
+
+exit -force
