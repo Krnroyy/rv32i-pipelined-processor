@@ -1,0 +1,4 @@
+lvs_power_name VDD;
+lvs_ground_name VSS;
+lvs_map_device M(g45n1svt) MN(g45n1svt);
+lvs_map_device M(g45p1svt) MP(g45p1svt);
