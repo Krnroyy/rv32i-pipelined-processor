@@ -1,0 +1,10 @@
+CADENCE PVS - RV32I DESIGN RULE CHECK
+============================================
+
+Total DRC RuleChecks              : 572
+Total DRC Results                 : 0 (0)
+Design Rule Check Finished Normally. Sun Dec 27 19:20:25 2026
+
+Corrected via stack rule:
+
+RULECHECK VIAk.X.3_VIAk.X.4 .......... Total Result      0 (       0)

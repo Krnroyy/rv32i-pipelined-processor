@@ -1,0 +1,14 @@
+CADENCE PVS - RV32I LAYOUT VERSUS SCHEMATIC
+============================================
+
+Top Cell  rv32i_core vs rv32i_core
+   43820 insts vs 43820 insts . . . . . . . . . . . . . . . . . . . . (1s)-match
+    # Run Result             : MATCH                                                          #
+
+Cells matched                                |         1
+Cells which mismatch                         |         0
+Cells with parameter mismatches              |         0
+Cells that have been blackboxed              |         0
+rv32i_core     |      377 :       377 |      377 :       377 | match      | truncated
+Pins              |             :            |             :            |        377 :        377
+Nets              |             :            |             :            |     25,468 :     25,468

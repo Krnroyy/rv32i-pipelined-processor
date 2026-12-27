@@ -1,6 +1,27 @@
 # Five-Stage RV32I Subset Processor
 
-A new, isolated 32-bit in-order processor portfolio project for RTL design and design verification roles. Intended pipeline: **IF → ID → EX → MEM → WB**.
+A 32-bit in-order five-stage RV32I subset processor covering RTL design, verification, FPGA implementation and ASIC physical design. Pipeline: **IF → ID → EX → MEM → WB**.
+
+## 45 nm ASIC implementation (Cadence)
+
+The same five-stage RV32I subset core was implemented through an educational RTL-to-GDSII flow using Cadence Genus, Innovus, Tempus, Conformal, PVS and Xcelium with GPDK045 / GSCLIB045 v4.4.
+
+![Final RV32I layout](docs/cadence45/images/07_final_layout.gif)
+
+| ASIC metric | Result |
+|---|---:|
+| Clock target | 100 MHz (10 ns) |
+| Synthesized cells | 7,315 |
+| Synthesized cell area | 19,716.3 µm² |
+| Die size | 210 × 209.95 µm |
+| Post-ECO Tempus worst setup slack | +1.321 ns |
+| Post-ECO Tempus worst hold slack | +0.026 ns |
+| Vectorless estimated power | 1.1403 mW |
+| Conformal equivalence | PASS — 1,935 points |
+| PVS DRC / LVS | 0 violations (572 checks) / MATCH |
+| Final gate-level functional smoke | PASS — 37 instructions retired |
+
+A local via ECO resolved the one PVS via-stack violation; equivalence, connectivity, DRC, LVS, timing and functional checks support the final implementation. See [ASIC implementation, stage screenshots, timing corners, assumptions and report excerpts](docs/cadence45/README.md). These are lab tool results at the evaluated conditions, not fabricated silicon measurements or production tapeout signoff.
 
 ## Status
 
@@ -17,7 +38,7 @@ The synthesis/timing report flow is available in [`scripts/run_vivado_synthesis.
 
 An optional ZCU104 board demo wraps the core with a small ROM/RAM and LEDs. The user ran the portable Icarus regression: the two prior directed tests passed, and the demo passed in 11 cycles with stored values 12 and 13 and LEDs=`D`. Vivado 2026.1 completed place-and-route and generated a bitstream with zero DRC errors. In the final clock-pin-corrected implementation, the router reported estimated WNS=3.777 ns, WHS=0.021 ns, TNS=0 ns, and THS=0 ns against the 8 ns (125 MHz) clock. The reported implementation utilization is 760 CLB LUTs (0.33%), 1,088 registers (0.24%), 22 CARRY8, 64 F7 muxes, and 32 F8 muxes. The user programmed the board and observed the expected LED pattern, `1101` (DS37 off; DS38, DS39, and DS40 on). One input and four outputs have no I/O delay constraints, so this is not complete board I/O timing signoff or a silicon measurement. See [`docs/zcu104_demo.md`](docs/zcu104_demo.md).
 
-This repository is isolated from the user's other projects. No other repositories, portfolio, releases, or remote branches have been modified.
+This repository is isolated from other portfolio projects.
 
 ## ISA scope
 
