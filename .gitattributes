@@ -1,0 +1,13 @@
+# Keep tool scripts portable on Windows and Linux.
+*.sh text eol=lf
+*.tcl text eol=lf
+*.sdc text eol=lf
+*.py text eol=lf
+*.do text eol=lf
+*.in text eol=lf
+*.rul text eol=lf
+*.sv text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.gif binary
+*.jpeg binary

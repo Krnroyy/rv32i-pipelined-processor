@@ -9,7 +9,7 @@ The measured results, constraints and images remain in the [ASIC implementation 
 - Cadence Genus 20.11, Innovus 20.14, Conformal 20.20, Tempus 20.20, PVS 20.11 and Xcelium 20.09.
 - GPDK045 / GSCLIB045 v4.4 matching Liberty, macro/technology LEF, CDL, Verilog simulation model, QRC technology, GDS and authorized stream-out map.
 - Matching PVS rule decks. The flow includes only the user-written supply and device mapping overlay, not the technology decks.
-- Bash and Python 3. Do not use Python optimization (`-O`) when running the historical CDL converter: its assertions are intentional checks.
+- Bash and Python 3. Do not use Python optimization (`-O`) when running the CDL converter: its assertions are intentional checks.
 
 All tools and technology data must be obtained through authorized access. Generated GDS includes merged library geometry and generated CDL includes library definitions; neither belongs in the public repository.
 
@@ -106,14 +106,23 @@ set ::env(ECO_DRC_REVIEWED) 1
 source $::env(FLOW_DIR)/innovus/12_final_eco_export.tcl
 ```
 
-The script copies the exact trial GDS into the final ECO output folder, re-extracts RC and exports the updated netlist/DEF/SPEF. No placement or routing changes should be made between the trial and these exports. The review flag records a manual decision; it does not independently certify PVS results.
+The DRC wrapper records a checksum only after a zero-result, normally completed PVS run on unchanged GDS bytes. The export script checks that checksum before copying the exact trial GDS into the final ECO output folder and checks the copy again. Use the same unchanged trial design (or restore the trial checkpoint); no placement or routing changes may be made between trial and final exports. The checksum verifies file identity, not the live database, and the review flag is still a manual decision.
 
 ## 5. Final checks
 
-Use the appropriate output directory (for the historical ECO, the default is final_eco):
+Select exactly one output directory according to the DRC outcome:
 
 ```bash
-export OUT="$RUN/outputs/final_eco"
+# If the original layout was DRC-clean (no ECO):
+export OUT="$RUN/outputs/final"
+# OR, only after the ECO trial, DRC review and final ECO export:
+# export OUT="$RUN/outputs/final_eco"
+```
+
+Then run all final checks on that same directory:
+
+```bash
+test -s "$OUT/rv32i_core.gds"
 bash "$FLOW_DIR/verification/run_drc.sh" "$OUT/rv32i_core.gds"
 bash "$FLOW_DIR/verification/run_lec.sh"
 bash "$FLOW_DIR/verification/run_tempus.sh"
@@ -123,7 +132,7 @@ bash "$FLOW_DIR/verification/run_smoke.sh"
 
 - LEC uses the specific successful sequence-model settings in the recorded final dofile.
 - Tempus loads the final SPEF and runs setup and hold for both cell corners with propagated clocks and SI-aware delay.
-- The **historical** LVS source converter checks exactly 18,405 physical instances, 377 ports, 8,551 verified empty fillers and 9,854 remaining functional instances. A new mapping may produce different counts; stop and review the DEF/physical-Verilog/CDL conversion before adjusting any assertions. The script is intentionally not a generic Verilog parser.
+- The LVS source converter defaults to the historical 18,405 physical instances, 377 ports, 8,551 verified empty fillers and 9,854 remaining functional instances. For a new layout, independently review the DEF and filler report, then export both `LVS_EXPECTED_INSTANCES` and `LVS_EXPECTED_FILLERS` with the reviewed integers before running LVS. Functional count is their difference; DEF/netlist bijection, pin and empty-filler checks remain mandatory. The converter is not a generic Verilog parser.
 - PVS DRC and LVS wrappers use recorded command arguments and basic result checks. Review normal completion, full reports, mismatches, warnings and rule coverage, not merely exit codes.
 - The final Xcelium smoke regression is functional and uses `-nospecify`; it is not SDF timing simulation.
 
@@ -145,3 +154,13 @@ This restores the indicated checkpoint, shows the layout, selects clock nets for
 The source material was the original no-merge Genus history, Innovus command logging file, baseline SDC, import/MMMC scripts, final Conformal dofile, post-ECO Tempus Tcl, corrected LVS converter and capture Tcl. The wrappers, portable work-directory setup, checkpoint guards and split stages are new adaptations. Tool-generated internal commands and hardcoded server locations were deliberately excluded.
 
 Static checks cover Bash syntax, Tcl command completeness, Python syntax and absence of the original server paths. The refactored flow has not been executed against licensed Cadence tools in this workspace. The original lab run's successful evidence is in the parent report files, not a claim that all refactored commands are independently revalidated.
+
+### License-free wrapper regression
+
+From the repository root, run:
+
+```bash
+python3 docs/cadence45/flow/verification/test_reference_guards.py -v
+```
+
+The tests mock Xcelium and PVS to exercise pass/fail handling, normal DRC completion, stale checksum invalidation and GDS modification detection. They do not invoke licensed tools or establish ASIC signoff.
