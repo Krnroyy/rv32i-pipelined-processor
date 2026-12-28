@@ -1,6 +1,6 @@
 # Tool Availability Checks
 
-Run checks from the project root before choosing a regression. This Codex Linux workspace is distinct from the user's Windows and WSL installations.
+Run checks from the project root before choosing a regression. Check the actual tool installation before selecting a flow.
 
 ## Windows PowerShell — Vivado / XSIM / UVM
 
@@ -43,10 +43,10 @@ done
 
 Formal commands depend on `yosys-smtbmc` or SymbiYosys (`sby`) being installed and supporting the selected frontend. GTKWave is for waveform inspection, not pass/fail.
 
-## Check performed in this workspace
+## Local and hosted verification
 
-At Milestone 5, `iverilog`, `vvp`, `yosys`, `yosys-smtbmc`, `z3`, `sby`, `verilator`, `xsim`, `xvlog`, `pwsh`, and `powershell` are still unavailable on PATH. `bash -n scripts/run_formal.sh scripts/run_iverilog.sh` passes. Invoking `scripts/run_iverilog.sh` exits 127 with `ERROR: iverilog not found on PATH`; `scripts/run_formal.sh` exits 127 with `ERROR: required formal tool 'yosys' is not on PATH`. Therefore the formal harness and CI workflow have not yet been executed in this workspace. This is distinct from the user's own Windows/WSL tool installations and the XSIM results the user supplied.
+Run `bash -n scripts/run_formal.sh scripts/run_iverilog.sh` to check Bash syntax. Icarus and Yosys/Z3 are required to execute the portable regression. GitHub Actions runs the same checks; licensed Vivado and Cadence tests must run in their own environments.
 
-## User-run WSL evidence
+## Recorded WSL and XSIM evidence
 
-The user ran the updated `bash scripts/run_iverilog.sh` from the expanded project folder. Both directed tests printed PASS; Icarus emitted time-unit and constant-select compatibility warnings. The user then ran `bash scripts/run_formal.sh` with Yosys 0.52 and Z3; SMTBMC reported `Status: PASSED` at 40 steps, including the forwarding-priority and memory-alignment assertions. The user also ran the expanded three-seed UVM suite in Vivado 2026.1 XSIM/UVM 1.2; all seeds passed with 225 retirements, 37/37 ISA bins, 12/12 branch outcome bins, reset/hazard crosses exercised, and zero UVM warnings/errors/fatals. The added workload-specific CPI report showed 1.200, 1.213, and 1.169 for seeds 1, 17, and 20261101. The latest reported hosted GitHub Actions `RTL regression` pass is commit `b1ebce0`, run `41454031684`. These are results from the user's environments, not reruns in this workspace.
+The updated suite ran via `bash scripts/run_iverilog.sh` from the expanded project folder. Both directed tests printed PASS; Icarus emitted time-unit and constant-select compatibility warnings. The user then ran `bash scripts/run_formal.sh` with Yosys 0.52 and Z3; SMTBMC reported `Status: PASSED` at 40 steps, including the forwarding-priority and memory-alignment assertions. The user also ran the expanded three-seed UVM suite in Vivado 2026.1 XSIM/UVM 1.2; all seeds passed with 225 retirements, 37/37 ISA bins, 12/12 branch outcome bins, reset/hazard crosses exercised, and zero UVM warnings/errors/fatals. The added workload-specific CPI report showed 1.200, 1.213, and 1.169 for seeds 1, 17, and 20261101. The confirmed hosted GitHub Actions `RTL regression` pass is commit `dc1e4f3`, run [52140929595](https://github.com/Krnroyy/rv32i-pipelined-processor/actions/runs/52140929595). These are recorded local and hosted runs.

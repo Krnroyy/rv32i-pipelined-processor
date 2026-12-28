@@ -92,7 +92,7 @@ For LVS, the physical Verilog was converted to ordered CDL using the authorized 
 
 ## Evidence
 
-The following are excerpts from the user-run Cadence reports, not new tool runs or fabricated terminal screenshots:
+The following are excerpts from the recorded Cadence lab reports, not new tool runs or fabricated terminal screenshots:
 
 - [Genus synthesis](reports/10_synthesis.txt)
 - [Tempus setup](reports/11_setup_timing.txt)
@@ -114,3 +114,18 @@ See the [Cadence 45 nm reference flow](flow/README.md) for the organized synthes
 The public documentation captures the implemented stages, baseline constraints and selected results. It is not a fully automated production flow. Running it requires locally licensed Cadence tools and authorized, matching Liberty/LEF/GDS/CDL/RC and verification decks. Those libraries, GDS containing merged cell data, generated netlists, SPEF, checkpoints, and raw tool logs remain on the lab server.
 
 The public evidence is an educational core implementation with DRC-clean and LVS-matched GDS and positive timing margins under the evaluated conditions. DFT, IR drop/EM, qualified variation and RC corner signoff, density fill and fabrication are not established. No claim of full ISA compliance or tapeout readiness is made.
+
+## Final artifact provenance
+
+The following SHA-256 digests were recorded on the college server after final ECO export. They identify the historical private artifacts; they are not downloads or newly generated files. The GDS digest is the DRC-clean file used for final LVS.
+
+| Artifact | SHA-256 |
+|---|---|
+| `rv32i_core.gds` | `d6cda40f88b1e9726f787458033fd1587ccca89a92270dd6827e20787d9fa50b` |
+| `rv32i_final.def` | `4baf653a52f2b1baa6b3ac3a23639f99926bf074ad002ed3599438198eec87aa` |
+| `rv32i_final_physical.v` | `f71bbcbd3b5df25703d1178848b800c2bb9515f368e88ef154290f39f044fd73` |
+| `rv32i_final.sdc` | `87be55955d9a289973ab1e47d696047439d3dcb4e89a96ee6550f1e143dbece3` |
+| `rv32i_final.spef` | `c48ee1efcc47baa2a173beb9dca1ef1eea4498c2e2a574aa6031b807d575e97c` |
+| `rv32i_final.v` | `d1b2e442977810c1ca63e89e611f5a0ff91300c17528ee6e923c716a3a944d3b` |
+
+These digests can be compared with an authorized local backup using `sha256sum`. No licensed technology data is added here.

@@ -1,4 +1,4 @@
-# Historical converter for the exact final layout (18,405 instances).
+# Converter for the recorded RV32I physical netlist format; historical counts are defaults.
 # Requires authorized local CDL; generated CDL remains private.
 import os
 import re
@@ -7,6 +7,20 @@ from collections import Counter
 out = os.environ["OUT"]
 lvs = os.environ["LVS"]
 lib = os.environ["LIB44"]
+
+if not __debug__:
+    raise RuntimeError("Run without Python -O: validation assertions must be enabled")
+
+# For a new layout, provide independently reviewed DEF/report counts together.
+# Keep the original baseline checks by default; never silently infer a pass.
+overrides = ("LVS_EXPECTED_INSTANCES", "LVS_EXPECTED_FILLERS")
+if any(key in os.environ for key in overrides) and not all(key in os.environ for key in overrides):
+    raise RuntimeError("Set both LVS_EXPECTED_INSTANCES and LVS_EXPECTED_FILLERS")
+expected_instances = int(os.environ.get(overrides[0], "18405"))
+expected_fillers = int(os.environ.get(overrides[1], "8551"))
+if not 0 <= expected_fillers < expected_instances:
+    raise ValueError("Invalid reviewed instance/filler counts")
+expected_functional = expected_instances - expected_fillers
 
 def read(path):
     with open(path) as f:
@@ -46,7 +60,7 @@ expected = {
     )
 }
 
-assert len(expected) == count == 18405
+assert len(expected) == count == expected_instances
 
 pin_count, pin_data = section("PINS")
 
@@ -224,8 +238,8 @@ if expected != actual:
 
     raise RuntimeError("DEF and CDL instance mismatch")
 
-assert sum(removed.values()) == 8551
-assert len(functional_instances) == 9854
+assert sum(removed.values()) == expected_fillers
+assert len(functional_instances) == expected_functional
 
 def write_cdl(path, instances):
 
